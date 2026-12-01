@@ -352,3 +352,21 @@ a:hover {
 .shop-trio-item .shop-link::after {
   content: " ›";
 }
+
+/* 記事のメイン画像 */
+.article-hero {
+  margin: 1.5rem 0 2rem;
+}
+
+.article-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.article-hero figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: #777;
+  text-align: right;
+}
