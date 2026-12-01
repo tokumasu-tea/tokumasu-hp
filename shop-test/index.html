@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>徳増茶道具専門店 オンラインショップ（テスト版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ec;--paper:#fffdf8;--ink:#1c1a17;--sub:#6b655b;--line:#e2dccd;--matcha:#3f5b2a;--matcha-d:#2e4420;--gold:#a8842c;--red:#a5281b;--head:#0d0d0d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.mincho{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.testbar{background:var(--red);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+header{background:var(--head);color:#fff;position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
+.logo{text-decoration:none;line-height:1.2;margin-right:auto}
+.logo b{display:block;font-size:20px;letter-spacing:.08em}
+.logo small{font-size:11px;color:#c9b47a;letter-spacing:.15em}
+.search{display:flex;flex:1 1 220px;max-width:380px;order:3}
+.search input{flex:1;min-width:0;border:0;border-radius:4px 0 0 4px;padding:10px 12px;font-size:16px}
+.search button{border:0;background:var(--gold);color:#fff;padding:0 16px;border-radius:0 4px 4px 0}
+.cartbtn{background:none;border:1px solid #c9b47a;color:#fff;border-radius:4px;padding:8px 14px;display:flex;align-items:center;gap:8px;order:2}
+.cartbtn .n{background:var(--gold);border-radius:99px;min-width:24px;text-align:center;font-size:13px;padding:0 6px}
+@media(min-width:760px){.search{order:2}.cartbtn{order:3}}
+nav.cats{background:var(--paper);border-bottom:1px solid var(--line)}
+nav.cats .in{max-width:1120px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:thin}
+nav.cats a{white-space:nowrap;text-decoration:none;font-size:14px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:#fff}
+nav.cats a.on,nav.cats a:hover{background:var(--matcha);border-color:var(--matcha);color:#fff}
+main{min-height:60vh;padding:20px 0 56px}
+.layout{display:block}
+aside.side{display:none}
+@media(min-width:960px){.layout{display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:start}aside.side{display:block}nav.cats{display:none}.layout .grid{grid-template-columns:repeat(4,1fr)}}
+.side h3{background:var(--head);color:#fff;font-size:14px;margin:0;padding:10px 14px;letter-spacing:.1em;border-radius:6px 6px 0 0}
+.side ul{list-style:none;margin:0 0 20px;padding:0;background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px}
+.side li a{display:flex;justify-content:space-between;padding:10px 14px;text-decoration:none;font-size:14px;border-bottom:1px solid var(--line)}
+.side li:last-child a{border-bottom:0}
+.side li a:hover,.side li a.on{background:#eef2e6;color:var(--matcha-d);font-weight:700}
+.side li a::after{content:"›";color:var(--sub)}
+.side .box{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:13px;margin-bottom:20px}
+.side .box b{display:block;font-size:14px;margin-bottom:4px}
+.news{background:#fff8e6;border:1px solid #ecd9a4;border-radius:6px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.news b{color:var(--red)}
+.cal{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cal table{width:100%;border-collapse:collapse;background:var(--paper);font-size:14px;text-align:center}
+.cal caption{font-weight:700;padding:6px}
+.cal th,.cal td{border:1px solid var(--line);padding:6px 0}
+.cal th{background:#efeadd;font-weight:400;font-size:12px}
+.cal td.off{background:#f3c9c3;color:#7a1b12}
+.legend{font-size:13px;color:var(--sub);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;background:#f3c9c3;border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
+.info{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.info div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14px}
+.info b{display:block;font-size:15px;margin-bottom:4px}
+.hscroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.hscroll .card{flex:0 0 150px;scroll-snap-align:start}
+.hero{background:linear-gradient(135deg,#22301a,#3f5b2a);color:#fff;border-radius:8px;padding:36px 24px;margin-bottom:32px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,5vw,36px);letter-spacing:.06em;line-height:1.4}
+.hero p{margin:0 0 20px;color:#e6ecd9}
+.btn{display:inline-block;background:var(--matcha);color:#fff;border:0;border-radius:6px;padding:14px 22px;font-size:16px;font-weight:700;text-decoration:none;text-align:center}
+.btn:hover{background:var(--matcha-d)}
+.btn.gold{background:var(--gold)}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:400}
+.btn:disabled{background:#b9b3a6;cursor:not-allowed}
+h2.sec{font-size:22px;margin:40px 0 16px;padding-left:12px;border-left:4px solid var(--gold);letter-spacing:.05em}
+h2.sec small{font-size:13px;color:var(--sub);font-weight:400;margin-left:8px;font-family:"Hiragino Sans",sans-serif}
+.guide{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.guide a{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px;text-decoration:none}
+.guide a:hover{border-color:var(--matcha)}
+.guide b{display:block;font-size:17px}
+.guide span{font-size:14px;color:var(--sub)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;position:relative}
+.card:hover{box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.ph{aspect-ratio:1/1;background:#eee9dc;display:flex;align-items:center;justify-content:center;color:#a39c8c;font-size:12px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.card .tx{padding:10px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .nm{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.price{font-weight:700;font-size:18px;color:var(--red);margin-top:auto}
+.price small{font-size:12px;color:var(--sub);font-weight:400}
+.rank{position:absolute;top:8px;left:8px;background:var(--gold);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;z-index:1}
+.tag{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:12px;padding:2px 8px;border-radius:3px;z-index:1}
+.tiles{display:grid;gap:14px 12px;grid-template-columns:repeat(3,1fr)}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1100px){.tiles{grid-template-columns:repeat(5,1fr)}}
+.tile{text-decoration:none;text-align:center;display:block}
+.tile .ph{border-radius:8px;border:1px solid var(--line);background:#fff}
+.tile:hover .ph{border-color:var(--matcha);box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.tile b{display:block;font-size:13px;line-height:1.4;margin-top:6px;font-weight:400}
+.slider{position:relative;margin-bottom:8px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:8px;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides a{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.slides img,.banners img{width:100%;height:auto;aspect-ratio:8/3;object-fit:cover;background:#eee9dc}
+.sl{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;line-height:1}
+.sl.prev{left:8px}.sl.next{right:8px}
+.banners{display:grid;gap:12px}
+.banners a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.banners a:hover{box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:12px}
+.crumb a{color:var(--matcha)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.bar h1{font-size:24px;margin:0}
+select,input[type=number]{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.detail{display:grid;gap:24px}
+@media(min-width:760px){.detail{grid-template-columns:1fr 1fr}}
+.detail .ph{border-radius:8px;border:1px solid var(--line)}
+.detail h1{font-size:22px;line-height:1.5;margin:0 0 12px}
+.detail .price{font-size:28px;margin:8px 0 16px}
+.qty{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.qty input{width:80px}
+.note{background:#fff8e6;border:1px solid #ecd9a4;border-radius:6px;padding:12px 14px;font-size:14px;margin:16px 0}
+.points{list-style:none;padding:0;margin:20px 0 0;font-size:14px;border-top:1px solid var(--line)}
+.points li{padding:10px 0;border-bottom:1px solid var(--line)}
+table.cart{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+table.cart td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.cart .ph{width:64px;border-radius:4px}
+table.cart .del{background:none;border:0;color:var(--sub);text-decoration:underline;font-size:13px}
+.total{display:flex;justify-content:flex-end;align-items:baseline;gap:16px;margin:16px 0;font-size:16px}
+.total b{font-size:26px;color:var(--red)}
+.steps{display:flex;gap:6px;margin:0 0 20px;padding:0;list-style:none;font-size:13px;flex-wrap:wrap}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 14px}
+.steps li.on{background:var(--matcha);color:#fff;border-color:var(--matcha)}
+.pay{display:grid;gap:10px;margin:12px 0}
+.pay div{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.pay small{color:var(--sub);display:block}
+.empty{text-align:center;padding:48px 0;color:var(--sub)}
+footer{background:var(--head);color:#cfc8b8;font-size:13px;padding:28px 0}
+footer .in{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:#fff;margin-right:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--head);color:#fff;padding:12px 20px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;font-size:14px}
+.toast.on{opacity:1}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="testbar">【テスト版】このページは試作中です。ご注文・お支払いはまだできません。</div>
+<header>
+  <div class="hd">
+    <a class="logo mincho" href="#home"><b>徳増茶道具専門店</b><small>TEA CEREMONY · SINCE 1957</small></a>
+    <form class="search" id="sf"><input id="q" type="search" placeholder="商品名で探す（例：茶筅）" aria-label="商品検索"><button aria-label="検索">検索</button></form>
+    <button class="cartbtn" id="cb" aria-label="カートを見る">カート <span class="n" id="cn">0</span></button>
+  </div>
+</header>
+<nav class="cats" aria-label="カテゴリ"><div class="in" id="catnav"></div></nav>
+<main><div class="wrap layout"><aside class="side" id="side"></aside><div id="app" style="min-width:0"></div></div></main>
+<footer><div class="wrap in">
+  <div><b class="mincho" style="color:#fff;font-size:16px">徳増茶道具専門店</b><br>合同会社徳増 ／ 創業1957年</div>
+  <div><a href="https://tokumasu.co.jp/">徳増HPへ戻る</a><a href="https://tokumasu.co.jp/tokumasu_contact.html">お問い合わせ</a><a href="https://www.rakuten.co.jp/auc-tokumasu/">楽天市場店</a><a href="https://tokumasu.ocnk.net/">おちゃのこネット店</a></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const CATS=[["set", "抹茶セット"], ["chawan", "抹茶碗"], ["natsume", "棗・茶入・茶器"], ["chasen", "茶筅"], ["matcha", "京都宇治抹茶"], ["kaiseki", "懐石道具"], ["keikogi", "お稽古着・コート"], ["denki", "炭型ヒーター"], ["fukusa", "袱紗（ふくさ）"], ["nyumon", "茶道入門セット"], ["chashaku", "茶杓（ちゃしゃく）"], ["sumi", "炭・炭道具"], ["hishaku", "柄杓（ひしゃく）"], ["kama", "茶釜・釣り釜"], ["ih", "IH対応茶釜・置炉"], ["kakejiku", "掛軸・短冊・床の間"], ["tana", "棚・盆類"], ["ryurei", "立礼・点茶盤・末広棚"], ["mizusashi", "水指"], ["futaoki", "蓋置"], ["kaishi", "懐紙"], ["kensui", "建水"], ["mousen", "もうせん"], ["sensu", "扇子"], ["chabako", "茶箱"], ["furui", "茶篩い缶"], ["kou", "香"], ["chakin", "茶巾"], ["youji", "菓子ようじ・黒文字"], ["kashiki", "菓子器"], ["mizuya", "水屋道具"], ["sencha", "煎茶道具"]];
+const PRODUCTS=[{"id":1086,"p":9500,"img":"rk/setjpan012_1.jpg","c":"set","n":"すべて日本製 本格お抹茶セット 黒楽茶碗 ７点セット 3種類の棗からお選びいただけます オリジナルＢＯＸ入り 【高台寺】","r":3,"e":0,"d":0},{"id":1020,"p":7600,"img":"rk/5set006cp_1.jpg","c":"set","n":"抹茶セット 選べる仁清風 抹茶碗（美濃焼）もついてくる オリジナルＢＯＸ入り お抹茶セット 京都宇治上林春松本店製","r":0,"e":0,"d":0},{"id":1028,"p":12874,"img":"rk/t302_1.jpg","c":"chawan","n":"京焼 抹茶茶碗 『菖蒲』 今岡都 桐箱 日本製","r":0,"e":0,"d":0},{"id":966,"p":6460,"img":"rk/set5koyo_1.jpg","c":"set","n":"紅葉図の抹茶碗もついてくる ５点 お抹茶セット 京都宇治上林のお抹茶入り","r":0,"e":0,"d":0},{"id":969,"p":14250,"img":"rk/cyawansidarezensyo_1.jpg","c":"chawan","n":"京焼 枝垂れ桜 御本 抹茶茶碗 山岡善昇","r":0,"e":0,"d":0},{"id":940,"p":19000,"img":"rk/sidarezakuraset_1.jpg","c":"set","n":"京焼 宇治 抹茶セット 枝垂れ桜茶碗 京都 上林春松本店製 抹茶付き","r":0,"e":0,"d":0},{"id":579,"p":10000,"img":"20251002_bf89cd.jpg","c":"set","n":"抹茶セット 衛生的な茶筅付き 選べる抹茶碗 京都 宇治抹茶 上林春松本店 BOX入り 点て方説明書付き","r":0,"e":1,"d":0},{"id":511,"p":5880,"img":"20261129_a6ec4d.jpg","c":"set","n":"抹茶セット 無添加 京都 宇治抹茶 上林春松本店 BOX入り 点て方説明書付き","r":1,"e":0,"d":0},{"id":1156,"p":8360,"img":"rk/nyumonsetjinkenred_1.jpg","c":"nyumon","n":"たっぷり収納 西陣織 数寄屋袋 袱紗 人絹 名物裂 間道系 女性用 裏千家 お稽古セット","r":0,"e":0,"d":0},{"id":1157,"p":9500,"img":"rk/nyumonsetsusyoken_1.jpg","c":"nyumon","n":"たっぷり収納 西陣織 数寄屋袋（中川政七商店製） 袱紗 正絹タイプ 女性用 裏千家 お稽古セット","r":0,"e":0,"d":0},{"id":1158,"p":7125,"img":"rk/omotesetmens5silke_1.jpg","c":"nyumon","n":"茶道入門 表千家 お稽古セット 男性用 袱紗正絹タイプ","r":0,"e":0,"d":0},{"id":1161,"p":8075,"img":"rk/mitunyumonset20danshisyoken_1.jpg","c":"nyumon","n":"西陣織 鳳凰紋 裏千家 男性用 茶道入門セット ６点セット ふくさ正絹 三つ折タイプ","r":0,"e":0,"d":0},{"id":1163,"p":5985,"img":"rk/nyumonsetsukiyabukuroaka6_1.jpg","c":"nyumon","n":"たっぷり収納 西陣織の数寄屋袋 赤系 女性用 裏千家等 お稽古セット","r":0,"e":0,"d":0},{"id":1143,"p":4465,"img":"rk/nyumonset20pink_1.jpg","c":"nyumon","n":"西陣織 利休挟み 裏千家 茶道入門セット ６点セット 学校茶道 女性用","r":0,"e":0,"d":0},{"id":1144,"p":5035,"img":"rk/nyumonset20danshisutjinken_1.jpg","c":"nyumon","n":"西陣織 裏千家 男性用 茶道入門セット ６点セット 懐紙入利休挟みタイプ","r":0,"e":0,"d":0},{"id":823,"p":2840,"img":"rk/mattyahasidatemikazuki_1.jpg","c":"matcha","n":"抹茶 上林春松本店製 表千家 猶有斎宗匠御好 橋立の昔・三日月の白 お濃茶・お薄茶セット 箱入り","r":0,"e":0,"d":0},{"id":612,"p":1074,"img":"rk/matchaayanomori20_1.jpg","c":"matcha","n":"抹茶 上林春松本店 綾の森 20g（お薄茶） 京都 宇治抹茶","r":0,"e":0,"d":0},{"id":594,"p":3268,"img":"rk/mattyakasingoun_1.jpg","c":"matcha","n":"抹茶 京都産 無添加 嘉辰の昔・五雲の白 上林春松本店製 裏千家 坐忘斎宗匠御好 お濃茶・お薄茶セット","r":0,"e":0,"d":0},{"id":598,"p":1273,"img":"rk/macyamatukagemukasi_1.jpg","c":"matcha","n":"抹茶 京都産 無添加 松風昔 御濃茶 20g箱入 上林春松本店","r":0,"e":0,"d":0},{"id":599,"p":759,"img":"rk/macyaryunokage_1.jpg","c":"matcha","n":"抹茶 無添加 京都産 上林春松本店 龍の影 20g（お薄茶）","r":0,"e":0,"d":0},{"id":571,"p":3013,"img":"20250417_78e361.jpg","c":"matcha","n":"抹茶 宇治抹茶 嘉辰の昔・五雲の白 合計４０ｇ箱 京都 上林春松本店製","r":0,"e":0,"d":1},{"id":570,"p":2128,"img":"rk/macyakasinnomukasi_1.jpg","c":"matcha","n":"抹茶 御濃茶 京都産 無添加 嘉辰の昔 20g箱入 上林春松本店","r":0,"e":0,"d":1},{"id":568,"p":1178,"img":"rk/macyamatunosiro_1.jpg","c":"matcha","n":"抹茶 無添加 京都産 上林春松本店製 松の白 ４０ｇ（御薄茶）箱入","r":0,"e":0,"d":1},{"id":463,"p":680,"img":"20240720_d14181.jpg","c":"matcha","n":"抹茶 宇治抹茶 龍の影２０ｇ箱 お薄 京都 上林春松本店製","r":0,"e":0,"d":1},{"id":1141,"p":8265,"img":"rk/kurotakesabun_1.jpg","c":"chasen","n":"茶筅 奈良県高山産 黒竹 日本製 伝統工芸士 左文","r":0,"e":0,"d":0},{"id":1122,"p":8550,"img":"rk/cyasensususin_1.jpg","c":"chasen","n":"煤竹茶筅 真 真茶筅 すす竹","r":0,"e":0,"d":0},{"id":912,"p":4465,"img":"rk/3honcyasen100_1.jpg","c":"chasen","n":"茶筅 まとめて３本セット １００本立 竹製手づくり","r":0,"e":0,"d":0},{"id":913,"p":15675,"img":"rk/10honcyasen100_1.jpg","c":"chasen","n":"茶筅 まとめて１０本セット １００本立 竹製手づくり","r":0,"e":0,"d":0},{"id":881,"p":741,"img":"rk/cyasenyasumesyo1_1.jpg","c":"chasen","n":"茶筅直し 茶筅休め 小","r":0,"e":0,"d":0},{"id":884,"p":3325,"img":"rk/cyasen100_1.jpg","c":"chasen","n":"茶筅（100本立て）とくせ直しセット 点て方解説書付き","r":0,"e":0,"d":0},{"id":550,"p":7600,"img":"20240920_f57a99.jpg","c":"chasen","n":"茶筅 黒竹 久保左文 奈良高山 伝統工芸品 日本製","r":0,"e":2,"d":0},{"id":374,"p":3401,"img":"rk/jyusicyasensiro_1.jpg","c":"chasen","n":"日本製 樹脂製茶筅 選べる３色 繰り返し使える 茶筅置付き 丸洗い","r":2,"e":0,"d":0},{"id":281,"p":1691,"img":"rk/2setcyasennaosisyutikuen_1.jpg","c":"chasen","n":"茶筅１００本立","r":0,"e":0,"d":1},{"id":1147,"p":6270,"img":"rk/fukusajinken10_1.jpg","c":"fukusa","n":"お稽古用袱紗 まとめて１０枚 交織 人絹","r":0,"e":0,"d":0},{"id":1135,"p":931,"img":"rk/fukusajinkenhakoiri_1.jpg","c":"fukusa","n":"茶道 袱紗 交織 箱入り お稽古用 表千家/裏千家","r":0,"e":0,"d":0},{"id":1090,"p":8360,"img":"rk/kimonoyoamagu_1.jpg","c":"keikogi","n":"着物用コート ５色からお選びいただけます 【NO.１ Sサイズ】","r":0,"e":0,"d":0},{"id":1106,"p":2660,"img":"rk/kohukusaumasyu2014_1.jpg","c":"fukusa","n":"星型馬文様 古帛紗（朱）","r":0,"e":0,"d":0},{"id":1034,"p":17955,"img":"rk/2busikikeikogi_1.jpg","c":"keikogi","n":"二部式 お稽古着 フリーサイズ 【藤色】","r":0,"e":0,"d":0},{"id":733,"p":4930,"img":"rk/fukusasahojimurasaki_1.jpg","c":"fukusa","n":"袱紗 佐保路 正絹 紫色 男性用","r":0,"e":0,"d":0},{"id":729,"p":4930,"img":"rk/fukusasahojired_1.jpg","c":"fukusa","n":"袱紗 佐保路 正絹 赤色 女性用 のし紙対応","r":0,"e":0,"d":0},{"id":543,"p":5400,"img":"20240824_1b3225.jpg","c":"nyumon","n":"袱紗 お買い得１０枚 人絹 [朱・紫・赤] 茶道入門・学校茶道","r":8,"e":0,"d":0},{"id":207,"p":4980,"img":"20230911_6ae2f9.jpg","c":"fukusa","n":"袱紗 正絹 佐保路 茶道用ふくさ","r":4,"e":0,"d":0},{"id":1159,"p":6460,"img":"rk/natume18urusinuri_1.jpg","c":"natsume","n":"小棗 寸八棗 木製本漆塗【黒】","r":0,"e":0,"d":0},{"id":1118,"p":8075,"img":"rk/gokakubonmokusei_1.jpg","c":"tana","n":"五角盆 木製 本塗 手塗","r":0,"e":0,"d":0},{"id":1063,"p":51015,"img":"rk/natumesuimatu_1.jpg","c":"natsume","n":"翠松蒔絵竹平棗 而妙斎好写 翁春作 共箱","r":0,"e":0,"d":0},{"id":1064,"p":20900,"img":"rk/ryuusuiharukusanatume_1.jpg","c":"natsume","n":"鵬雲斎好写 流水春草蒔絵 大棗（翁春） 山中塗 木製","r":0,"e":0,"d":0},{"id":1065,"p":46170,"img":"rk/natumeurokoturu_1.jpg","c":"natsume","n":"鱗鶴蒔絵大棗 惺斎好写 翁春作 共箱","r":0,"e":0,"d":0},{"id":1066,"p":26315,"img":"rk/natumetokusa_1.jpg","c":"natsume","n":"一閑木賊蒔絵黒大棗 即中斎好写 翁春作 共箱","r":0,"e":0,"d":0},{"id":1019,"p":6450,"img":"rk/natumesyunidonuri_1.jpg","c":"natsume","n":"木製二度塗 中棗 朱塗","r":0,"e":0,"d":0},{"id":517,"p":1377,"img":"rk/natumecyupckodaijisyu_1.jpg","c":"natsume","n":"中棗 高台寺蒔絵 朱 樹脂製 日本製","r":0,"e":7,"d":0},{"id":516,"p":1273,"img":"rk/natumesetugetukablack01_1.jpg","c":"natsume","n":"中棗 雪月花 蒔絵 樹脂製 黒塗 日本製","r":0,"e":9,"d":0},{"id":515,"p":1273,"img":"rk/natumecyupcirokodaijikuro_1.jpg","c":"natsume","n":"中棗 高台寺 色蒔絵 樹脂製 黒塗 日本製","r":0,"e":8,"d":0},{"id":461,"p":990,"img":"20231218_55a6e9.jpg","c":"natsume","n":"中棗 黒 無地 樹脂製 日本製","r":0,"e":6,"d":0},{"id":1162,"p":6175,"img":"rk/set5hakeme_1.jpg","c":"set","n":"抹茶セット 冷抹茶でも楽しめる 刷毛目の抹茶茶碗つき 京都宇治上林のお抹茶付き","r":0,"e":0,"d":0},{"id":1164,"p":2375,"img":"rk/cyawanninseisinkoudaiji_1.jpg","c":"chawan","n":"仁清風 抹茶茶碗（新高台寺） 加藤藤山 美濃焼 日本製","r":0,"e":0,"d":0},{"id":1149,"p":7410,"img":"rk/5set001_1.jpg","c":"set","n":"抹茶セット 選べる仁清風の抹茶茶碗つき 京都上林春松本店製 宇治抹茶","r":0,"e":0,"d":0},{"id":1138,"p":19000,"img":"rk/setjpan01_1.jpg","c":"set","n":"抹茶セット すべて日本製 本格お抹茶セット 黒楽茶碗 ７点セット 【高台寺】","r":0,"e":0,"d":0},{"id":1123,"p":2907,"img":"rk/ohukucyawan_1.jpg","c":"chawan","n":"百福 お福茶碗 瑞豊","r":0,"e":0,"d":0},{"id":1129,"p":54150,"img":"rk/masamitu86_1.jpg","c":"kama","n":"菊地政光作 雲龍釜【大】 釣り釜 共箱","r":0,"e":0,"d":0},{"id":1131,"p":54150,"img":"rk/masamitu85_1.jpg","c":"kama","n":"菊地政光作 雲龍釜【中】 釣り釜 共箱","r":0,"e":0,"d":0},{"id":1145,"p":94810,"img":"rk/okiroihtuki3_1.jpg","c":"ih","n":"IH置炉・置炉用茶釜・ＩＨ調理器 ３点 釜鐶付き 日本製","r":0,"e":0,"d":0},{"id":1146,"p":64600,"img":"rk/marukamaih_1.jpg","c":"ih","n":"IH対応 茶釜 利休丸釜 風炉用 IH・炭火・電熱器対応 日本製","r":0,"e":0,"d":0},{"id":1134,"p":57000,"img":"rk/masamitu22_1.jpg","c":"kama","n":"菊地政光作 真形羽釜 風炉用 共箱","r":0,"e":0,"d":0},{"id":1110,"p":1710,"img":"rk/jikukugi01_1.jpg","c":"kakejiku","n":"軸釘 床の間","r":0,"e":0,"d":0},{"id":1111,"p":2185,"img":"rk/musoukugi_1.jpg","c":"kakejiku","n":"無双釘 床の間","r":0,"e":0,"d":0},{"id":1114,"p":883,"img":"rk/yanagikugi_1.jpg","c":"kakejiku","n":"柳釘 床の間","r":0,"e":0,"d":0},{"id":1130,"p":54150,"img":"rk/masamitu11_1.jpg","c":"kama","n":"菊地政光作 利休好万代屋釜 風炉用 共箱","r":0,"e":0,"d":0},{"id":572,"p":92000,"img":"20190613_a72c9d.jpg","c":"ih","n":"IH対応置炉 利休丸釜 風炉用 和風カフェ ２点","r":0,"e":3,"d":0},{"id":557,"p":93100,"img":"rk/okirokamarikyuamidadoset_1.jpg","c":"ih","n":"IH対応置炉 利休好写 阿弥陀堂釜・ＩＨ対応置炉・ＩＨ調理器 ３点","r":0,"e":0,"d":1},{"id":554,"p":67000,"img":"20241108_2cb624.jpg","c":"ih","n":"ＩＨ調理器対応 利休好写し 阿弥陀堂釜 風炉用 釜カン付き","r":0,"e":0,"d":1},{"id":452,"p":93100,"img":"rk/okirokamaset_1.jpg","c":"ih","n":"IH対応置炉 利休丸釜・ＩＨ対応置炉・ＩＨ調理器 ３点","r":0,"e":0,"d":1},{"id":449,"p":67000,"img":"20240724_115541.jpg","c":"ih","n":"ＩＨ調理器対応 利休好写し 丸釜 風炉用 釜カン付き","r":0,"e":11,"d":0},{"id":442,"p":92000,"img":"20181129_861791.jpg","c":"ih","n":"置炉セット IH対応置炉 茶釜 IH調理器","r":0,"e":0,"d":1},{"id":1160,"p":22800,"img":"rk/yu220_1.jpg","c":"denki","n":"ヤマキ電器 炭型ヒーター 風炉用 五徳あり YU220 ２２０Ｖ 海外仕様","r":0,"e":0,"d":0},{"id":1112,"p":1130,"img":"rk/suihatukugi_1.jpg","c":"kakejiku","n":"すいはつ釘","r":0,"e":0,"d":0},{"id":1080,"p":47310,"img":"rk/yu408_1.jpg","c":"denki","n":"ヤマキ電器 YU408 紅鉢 黒 改良型 強弱切り替えスイッチ付き 瓶掛","r":0,"e":0,"d":0},{"id":949,"p":37905,"img":"rk/sigaraki7y3set_1.jpg","c":"denki","n":"瓶掛（紅鉢）３点セット 信楽焼瓶掛・炭型ヒーター・敷板 ヤマキ電器","r":0,"e":0,"d":0},{"id":826,"p":90117,"img":"rk/yu701_1.jpg","c":"denki","n":"ヤマキ電器 YU-701 置炉 本銅製 電気炭付","r":0,"e":0,"d":0},{"id":518,"p":22800,"img":"rk/yu001-c_1.jpg","c":"denki","n":"ヤマキ電器 YU-001-C 五徳付き 炭型ヒーター 風炉用 裏千家ほか","r":0,"e":0,"d":1},{"id":448,"p":18905,"img":"rk/y3_1.jpg","c":"denki","n":"ヤマキ電器 電熱器 嬉楽 五徳付 YU003 風炉用 500w","r":0,"e":0,"d":1},{"id":188,"p":22000,"img":"20230801_b371ad.jpg","c":"denki","n":"ヤマキ電器 YU002-C 炭型ヒーター 五徳付き 強弱切替えスイッチ 表千家ほか","r":0,"e":12,"d":0},{"id":29,"p":646,"img":"rk/cyasyakunami_1.jpg","c":"chashaku","n":"茶杓 竹製手造り 白竹 中節","r":0,"e":0,"d":0},{"id":1117,"p":64600,"img":"rk/masamitu16_1.jpg","c":"kama","n":"菊地政光作 唐松地紋筒釜 風炉用 共箱","r":0,"e":0,"d":0},{"id":1121,"p":64600,"img":"rk/masamitu19_1.jpg","c":"kama","n":"菊地政光作 浜松地紋鶴首釜 風炉用 共箱","r":0,"e":0,"d":0},{"id":1133,"p":64600,"img":"rk/masamitu13_1.jpg","c":"kama","n":"菊地政光作 老松紋尻張釜 風炉用 共箱","r":0,"e":0,"d":0},{"id":1050,"p":7182,"img":"rk/okeikosumihuroyou_1.jpg","c":"sumi","n":"お稽古炭 風炉用 炭点前【表千家用】","r":0,"e":0,"d":0},{"id":1053,"p":57000,"img":"rk/masamitu17_1.jpg","c":"kama","n":"菊地政光作 浜松地紋富士釜 風炉用 共箱","r":0,"e":0,"d":0},{"id":843,"p":8265,"img":"rk/hurohibasikimuraseigorou_1.jpg","c":"sumi","n":"木村清五郎 火箸 風炉用 共箱","r":0,"e":0,"d":0},{"id":847,"p":4560,"img":"rk/hisyakusasitosisouaku_1.jpg","c":"hishaku","n":"柄杓（差通し） 日本製","r":0,"e":0,"d":0},{"id":1124,"p":182,"img":"rk/kocyakinnire_1.jpg","c":"chakin","n":"小茶巾入れ【５番】","r":0,"e":0,"d":0},{"id":917,"p":1140,"img":"rk/cyakinnakagawa4_1.jpg","c":"chakin","n":"本麻茶巾 4号 中川政七商店 たとう紙入り","r":0,"e":0,"d":0},{"id":892,"p":646,"img":"rk/cyakinnireichimatu_1.jpg","c":"chakin","n":"市松文様 小茶巾入れ 【濃色】","r":0,"e":0,"d":0},{"id":736,"p":266,"img":"rk/simesicyakin_1.jpg","c":"chakin","n":"湿し茶巾 湿し小茶巾","r":0,"e":0,"d":0},{"id":730,"p":3135,"img":"rk/cyakinhonasa1gou5set_1.jpg","c":"chakin","n":"茶巾 奈良 本麻 ５枚組","r":0,"e":0,"d":0},{"id":606,"p":646,"img":"rk/cyakinhonasajou_1.jpg","c":"chakin","n":"茶巾（上） 本麻 ２号","r":0,"e":0,"d":0},{"id":610,"p":750,"img":"rk/asakocyakinjou_1.jpg","c":"chakin","n":"上 小茶巾 本麻（国産）","r":0,"e":0,"d":0},{"id":393,"p":608,"img":"rk/cyakinkataasa_1.jpg","c":"chakin","n":"茶巾 片麻茶巾 紙袋入り お稽古・学校茶道","r":5,"e":0,"d":0},{"id":1165,"p":2280,"img":"rk/sensu5sunkingin_1.jpg","c":"sensu","n":"金銀 扇子 5寸 黒塗","r":0,"e":0,"d":0},{"id":978,"p":6080,"img":"rk/bescyanoyuokeikogil_1.jpg","c":"keikogi","n":"ベスト茶の湯 Ｌサイズ お稽古用ベスト【ダークレッド】","r":0,"e":0,"d":0},{"id":927,"p":6175,"img":"rk/bescyanoyuokeikogi_1.jpg","c":"keikogi","n":"ベスト茶の湯 Ｍサイズ お稽古用ベスト【ダークレッド】","r":0,"e":0,"d":0},{"id":783,"p":1197,"img":"rk/sensu5sunokasi_1.jpg","c":"sensu","n":"扇子5寸 茶菓子集 １２ヶ月 白竹 女性用","r":0,"e":0,"d":0},{"id":784,"p":931,"img":"rk/sensu5sunrikyutujigahana01_1.jpg","c":"sensu","n":"扇子 裏千家 ５寸 女性用 辻が花（利休百首） 白竹","r":0,"e":0,"d":0},{"id":381,"p":780,"img":"20160525_cc55cf.JPG","c":"sensu","n":"茶道用 扇子 ５寸 白竹 利休百首（辻が花）","r":0,"e":0,"d":0},{"id":380,"p":1277,"img":"rk/sensu6sundansirikyu_1.jpg","c":"sensu","n":"男性用 扇子 ６寸 白竹（利休百首）","r":0,"e":0,"d":0},{"id":1075,"p":284,"img":"rk/kokinkaishi_1.jpg","c":"kaishi","n":"抗菌懐紙 消臭懐紙 無地 ３０枚","r":0,"e":0,"d":0},{"id":957,"p":741,"img":"rk/kaisidannsiyou150mai_1.jpg","c":"kaishi","n":"懐紙 【無地】 ５束入り 合計１５０枚 男性用","r":0,"e":0,"d":0},{"id":959,"p":541,"img":"rk/kaisimujinami150mai_1.jpg","c":"kaishi","n":"日本製 懐紙 【無地】 ５束入り 合計１５０枚","r":0,"e":0,"d":0},{"id":632,"p":627,"img":"rk/futaokitakeroyou_1.jpg","c":"futaoki","n":"竹製 蓋置 炉用","r":0,"e":0,"d":0},{"id":102,"p":450,"img":"20120228_f02daf.jpg","c":"futaoki","n":"蓋置（織部・黄瀬戸・志野）","r":0,"e":0,"d":0},{"id":939,"p":1700,"img":"rk/mizussikiseto_1.jpg","c":"mizusashi","n":"水指 織部焼 日本製","r":0,"e":0,"d":0},{"id":523,"p":9025,"img":"rk/orandahosomizusasi_1.jpg","c":"mizusashi","n":"中置 細水指 オランダ細水指 瑞豊窯","r":0,"e":0,"d":0},{"id":300,"p":39900,"img":"20140923_256522.jpg","c":"mizusashi","n":"水指 祥瑞 蜜柑 高野昭阿弥作 桐箱","r":0,"e":0,"d":0},{"id":299,"p":21600,"img":"20140923_40b086.jpg","c":"mizusashi","n":"水指 乾山 竹 田中永嵩作 桐箱","r":0,"e":0,"d":0},{"id":298,"p":44200,"img":"20140923_547724.jpg","c":"mizusashi","n":"水指 赤絵金襴手祥瑞砂金袋形 高野昭阿弥作 桐箱","r":0,"e":0,"d":0},{"id":297,"p":53200,"img":"20140923_3a4195.jpg","c":"mizusashi","n":"水指 仁清写 砂金袋形 宝尽くし 加藤広明作 桐箱","r":0,"e":0,"d":0},{"id":296,"p":44500,"img":"20140923_818025.jpg","c":"mizusashi","n":"水指 浅黄交趾 雲鶴 加藤広明作 桐箱","r":0,"e":0,"d":0},{"id":185,"p":8455,"img":"rk/kijimagekensuijou_1.jpg","c":"kensui","n":"木地 曲建水 杢仙 日本製","r":7,"e":0,"d":0},{"id":822,"p":11400,"img":"rk/higasibonmkuseihonurusi_1.jpg","c":"kashiki","n":"四方盆 干菓子盆 木製本漆手塗り","r":0,"e":0,"d":0},{"id":197,"p":4940,"img":"rk/higasibonkaiawase_1.jpg","c":"kashiki","n":"四方盆 干菓子盆 木製 柿合塗","r":0,"e":0,"d":0},{"id":559,"p":3600,"img":"20241201_657c36.JPG","c":"chawan","n":"仁清 金富士 抹茶茶碗 富士山 化粧箱入り","r":0,"e":0,"d":1},{"id":510,"p":4645,"img":"rk/cyafuruikanmini_1.jpg","c":"furui","n":"抹茶ふるい 近藤さんの茶篩缶 ミニ ステンレス製 日本製","r":6,"e":0,"d":0},{"id":270,"p":18000,"img":"rk/radennatumeryosaifutarisizuka_1.jpg","c":"natsume","n":"螺鈿入り 二人静蒔絵 中棗 亮斎作 木製本漆 共箱","r":0,"e":0,"d":1},{"id":271,"p":18810,"img":"rk/radennatumeryosaiaokaede_1.jpg","c":"natsume","n":"螺鈿入り 青楓蒔絵 中棗 亮斎作 木製本漆 共箱","r":0,"e":0,"d":1},{"id":365,"p":18000,"img":"20200827_34e7bb.jpg","c":"natsume","n":"木製本漆 笹蒔絵 螺鈿入り 黒塗 中棗 共箱","r":0,"e":0,"d":1},{"id":366,"p":18000,"img":"20160320_a3e221.JPG","c":"natsume","n":"木製本漆 高台寺蒔絵 螺鈿入り 黒塗 中棗 共箱","r":0,"e":0,"d":1},{"id":368,"p":18000,"img":"20160320_e417a8.jpg","c":"natsume","n":"木製本漆 桜蒔絵 螺鈿入り 黒塗 中棗 共箱","r":0,"e":0,"d":1},{"id":272,"p":18000,"img":"20140728_25d0d0.jpg","c":"natsume","n":"木製本漆 蔦蒔絵 螺鈿入り 黒塗 中棗 共箱","r":0,"e":0,"d":1},{"id":273,"p":18810,"img":"rk/radennatumeryosaikoyo2024_1.jpg","c":"natsume","n":"螺鈿入り 紅葉蒔絵 中棗 亮斎 木製本漆 山中塗 共箱","r":0,"e":0,"d":1},{"id":367,"p":18000,"img":"20160320_727182.jpg","c":"natsume","n":"木製本漆 秋草蒔絵 螺鈿入り 黒塗 中棗 共箱","r":0,"e":0,"d":1},{"id":527,"p":16150,"img":"rk/kensuidai_1.jpg","c":"ryurei","n":"建水台 組立式 木製柿合塗り 立礼 日本製","r":0,"e":0,"d":1},{"id":196,"p":1330,"img":"rk/kuromoji6sun118hon_1.jpg","c":"youji","n":"黒文字 ようじ 6寸 18本入り ひょうたん印","r":0,"e":0,"d":1},{"id":195,"p":600,"img":"20120301_aeceac.jpg","c":"youji","n":"黒文字 菓子ようじ ４寸 ２７本入り","r":0,"e":0,"d":1},{"id":68,"p":188100,"img":"rk/suehirotana01_1.jpg","c":"ryurei","n":"末広棚セット 即中斎好写 表千家 椅子２客・保護シート付き 日本製","r":0,"e":0,"d":1},{"id":24,"p":18050,"img":"rk/tendanmousen1mm_1.jpg","c":"mousen","n":"毛氈（もうせん）厚み約１ｍｍ 約１畳 【赤】","r":0,"e":0,"d":1},{"id":1061,"p":55100,"img":"rk/tendanmousenkon3mm_1.jpg","c":"mousen","n":"天壇毛氈（てんだんもうせん）紺色","r":0,"e":0,"d":0},{"id":278,"p":4680,"img":"20241028_57c49c.jpg","c":"nyumon","n":"裏千家茶道入門セット ６点セット 袱紗（赤）・西陣織 利休挟み 女性用","r":0,"e":4,"d":0},{"id":459,"p":4800,"img":"20240722_0191bb.jpg","c":"nyumon","n":"裏千家茶道入門セット ６点セット 袱紗（赤）・西陣織 三つ折れ 女性用","r":0,"e":5,"d":0},{"id":384,"p":8455,"img":"rk/setyamamichi_1.jpg","c":"nyumon","n":"盆点前セット（山道盆・選べる抹茶碗・選べる棗ほか） 裏千家","r":0,"e":10,"d":0},{"id":1119,"p":4750,"img":"rk/rakuobiset_1.jpg","c":"keikogi","n":"楽楽帯 四季の彩 楽帯と帯締め帯揚げのセット【淡紅色】","r":0,"e":0,"d":0},{"id":1128,"p":22040,"img":"rk/hutidakasyuurokosukasi_1.jpg","c":"kaiseki","n":"朱 鱗透し 即中斎好写 縁高重 日本製","r":0,"e":0,"d":0},{"id":1060,"p":7410,"img":"rk/syakusimokusei_1.jpg","c":"kaiseki","n":"杓子 本漆手塗り 木製 日本製","r":0,"e":0,"d":0},{"id":1062,"p":33250,"img":"rk/turigama3tenset_1.jpg","c":"kama","n":"吊り釜3点セット 木村清五郎作 共箱","r":0,"e":0,"d":0},{"id":796,"p":106400,"img":"rk/mizuya137_1.jpg","c":"mizuya","n":"金梨地・紙丁番 水屋屏風 二枚折","r":0,"e":0,"d":0},{"id":816,"p":1786,"img":"rk/mizuyakan_1.jpg","c":"mizuya","n":"水屋カン 釜鐶 真鍮製","r":0,"e":0,"d":0},{"id":794,"p":93100,"img":"rk/mizuya136_1.jpg","c":"mizuya","n":"鳥の子・紙丁番 水屋屏風 二枚折","r":0,"e":0,"d":0},{"id":766,"p":77225,"img":"rk/mizuya134_1.jpg","c":"mizuya","n":"金散両面使い 水屋屏風 二枚折 特大","r":0,"e":0,"d":0},{"id":1079,"p":4085,"img":"rk/urohaikunugi_1.jpg","c":"sumi","n":"風炉灰 500g 5袋セット 並 生灰","r":0,"e":0,"d":0},{"id":1048,"p":9310,"img":"rk/okeikosumiroyou_1.jpg","c":"sumi","n":"お稽古炭 炉用 炭点前【表千家用】","r":0,"e":0,"d":0},{"id":991,"p":9690,"img":"rk/kumisumi_1.jpg","c":"sumi","n":"切炭 風炉用 組炭 茶の湯炭","r":0,"e":0,"d":0},{"id":534,"p":551,"img":"rk/hisihai_1.jpg","c":"sumi","n":"菱灰 火入 莨盆用","r":0,"e":0,"d":0},{"id":1003,"p":1415,"img":"rk/kamikamasikikohaku_1.jpg","c":"sumi","n":"紙釜敷 紅白","r":0,"e":0,"d":0},{"id":182,"p":4370,"img":"rk/tukubai_1.jpg","c":"hishaku","n":"つくばい杓 日本製","r":0,"e":0,"d":0},{"id":181,"p":3610,"img":"rk/mizukosisyaku_1.jpg","c":"hishaku","n":"水漉し杓 日本製","r":0,"e":0,"d":0},{"id":178,"p":5681,"img":"rk/hisyakukenyousouaku_1.jpg","c":"hishaku","n":"柄杓（兼用） 宗篤作 日本製","r":0,"e":0,"d":0},{"id":31,"p":5681,"img":"rk/hisyakufurosoatu_1.jpg","c":"hishaku","n":"柄杓 風炉用 宗篤 日本製","r":0,"e":0,"d":0},{"id":1109,"p":1520,"img":"rk/kakekugi_1.jpg","c":"kakejiku","n":"掛け釘 掛花釘 床の間","r":0,"e":0,"d":0},{"id":831,"p":28310,"img":"rk/kakejikukaki_1.jpg","c":"kakejiku","n":"掛軸 前大徳寺 佐藤朴堂筆 画賛 柿の図 共箱","r":0,"e":0,"d":0},{"id":835,"p":28310,"img":"rk/kakejikuwakeisejakubunga_1.jpg","c":"kakejiku","n":"掛軸「和敬清寂」 大徳寺派 逢春寺 法谷文雅師 共箱","r":0,"e":0,"d":0},{"id":547,"p":3400,"img":"20240825_0e2504.jpg","c":"kakejiku","n":"短冊掛","r":0,"e":0,"d":0},{"id":1168,"p":18810,"img":"rk/kotobukidana_1.jpg","c":"tana","n":"寿棚 淡々斎好写 保護シート付き 紫雲工房 日本製","r":0,"e":0,"d":0},{"id":1153,"p":9310,"img":"rk/kakiawaseanagatabon_1.jpg","c":"tana","n":"花形盆 木製 掻合塗 日本製","r":0,"e":0,"d":0},{"id":1089,"p":18810,"img":"rk/midarebontame16_1.jpg","c":"tana","n":"乱盆（みだれぼん） 木製本漆塗り １尺１寸６分 日本製","r":0,"e":0,"d":0},{"id":1127,"p":3163,"img":"rk/kamaturu_1.jpg","c":"kama","n":"釜弦 虫喰い（黒色）","r":0,"e":0,"d":0},{"id":1107,"p":79800,"img":"rk/tncyaban01_1.jpg","c":"ryurei","n":"立礼 点茶盤 止め金具付き 紫雲工房 木製 掻合塗 日本製","r":0,"e":0,"d":0},{"id":528,"p":22800,"img":"rk/eni01_1.jpg","c":"ryurei","n":"円椅（椅子） 止め金具付き 立礼","r":0,"e":0,"d":0},{"id":61,"p":198000,"img":"85e34091d2.jpg","c":"ryurei","n":"末広棚 即中斎好写 椅子2客付き 立礼 紫雲工房","r":0,"e":0,"d":0},{"id":526,"p":44650,"img":"rk/kikka01_1.jpg","c":"ryurei","n":"喫架（きっか） 止金具付き 越前塗 紫雲工房 立礼 日本製","r":0,"e":0,"d":0},{"id":1166,"p":18050,"img":"rk/tendanmousen1mm_1.jpg","c":"mousen","n":"毛氈（もうせん）厚み約１ｍｍ 約１畳 【紺】","r":0,"e":0,"d":0},{"id":80,"p":55100,"img":"rk/tendanmousenaka3mm_1.jpg","c":"mousen","n":"天壇毛氈（てんだんもうせん） 赤 厚さ３ｍｍ","r":0,"e":0,"d":0},{"id":1167,"p":7505,"img":"rk/kizuebk_1.jpg","c":"chabako","n":"器据（キズエ） 黒塗 桐 紫雲工房 日本製","r":0,"e":0,"d":0},{"id":887,"p":11400,"img":"rk/cyabakotamesuji_1.jpg","c":"chabako","n":"茶箱 木製溜筋 掛合付き 日本製","r":0,"e":0,"d":0},{"id":1045,"p":7410,"img":"rk/nakatugi_1.jpg","c":"natsume","n":"中次 黒無地 木製漆塗 紙箱入り","r":0,"e":0,"d":0},{"id":888,"p":15675,"img":"rk/cyakioimatu_1.jpg","c":"natsume","n":"老松茶器 木製漆溜塗 紫雲工房 日本製","r":0,"e":0,"d":0},{"id":1155,"p":4009,"img":"rk/cyafuruisetsanjyo_1.jpg","c":"furui","n":"ステンレス抹茶篩缶セット【大】漏斗付き 日本製（新潟県三条市産）","r":0,"e":0,"d":0},{"id":938,"p":3781,"img":"rk/cyafuruisetsanjyosyo_1.jpg","c":"furui","n":"茶篩い缶【小】漏斗付き 日本製（新潟県三条市産）","r":0,"e":0,"d":0},{"id":941,"p":3771,"img":"rk/maccyakosisyou_1.jpg","c":"furui","n":"茶篩い 小 新潟県三条市産 日本製","r":0,"e":0,"d":0},{"id":1068,"p":5418,"img":"rk/koubokujoujinkou3g_1.jpg","c":"kou","n":"香木 上品 沈香 ３ｇ入り 角割 鳩居堂製","r":0,"e":0,"d":0},{"id":1085,"p":5418,"img":"rk/koubokuranjinkou3g_1.jpg","c":"kou","n":"香木 乱沈香 ３ｇ入り 鳩居堂製","r":0,"e":0,"d":0},{"id":999,"p":1349,"img":"rk/umekaga30g_1.jpg","c":"kou","n":"お香 鳩居堂 梅ヶ香 徳用袋 練香 ３０ｇ入り","r":0,"e":0,"d":0},{"id":976,"p":64581,"img":"rk/ro23_1.jpg","c":"ih","n":"置炉 女桑","r":0,"e":0,"d":0},{"id":479,"p":940,"img":"20200904_0e2f14.jpg","c":"kaiseki","n":"青竹 箸 止節 元節 ８寸 懐石道具","r":0,"e":0,"d":0},{"id":478,"p":940,"img":"20200904_2bbcf7.jpg","c":"kaiseki","n":"青竹 箸 中節 ８寸 懐石道具","r":0,"e":0,"d":0},{"id":477,"p":940,"img":"20200904_40d3b7.jpg","c":"kaiseki","n":"青竹 箸 両細 ８寸 懐石道具","r":0,"e":0,"d":0},{"id":473,"p":1100,"img":"20200904_b6e4d9.jpg","c":"kaiseki","n":"利休杉箸 １０膳入り 懐石道具","r":0,"e":0,"d":0},{"id":209,"p":4123,"img":"rk/bouhurasiro_1.jpg","c":"sencha","n":"煎茶 ボーフラ（湯沸し） 白 提梁式","r":0,"e":0,"d":0},{"id":208,"p":4123,"img":"rk/bouhurasiroyokote_1.jpg","c":"sencha","n":"煎茶 ボーフラ（湯沸し） 白 横手","r":0,"e":0,"d":0},{"id":221,"p":2831,"img":"rk/suicyuukarakusaseiji_1.jpg","c":"sencha","n":"煎茶用 水注 青磁唐草","r":0,"e":0,"d":0},{"id":604,"p":3781,"img":"rk/cyataku3sunblack_1.jpg","c":"sencha","n":"煎茶 茶托 燻し風 ステンレス 小判型 ３寸 ５枚組","r":0,"e":0,"d":0},{"id":460,"p":8700,"img":"20200317_bc7dfd.jpg","c":"natsume","n":"肩衝茶入 龍村美術織物 柄おまかせ 濃茶器","r":0,"e":0,"d":0},{"id":363,"p":9025,"img":"rk/cyairekatatukiosidori_1.jpg","c":"natsume","n":"肩衝茶入 龍村裂地仕覆 鴛鴦唐草紋錦 濃茶器","r":0,"e":0,"d":0},{"id":1067,"p":5643,"img":"rk/ohukukumidasi_1.jpg","c":"chawan","n":"百福 お福 汲出茶碗 ５客入 瑞豊","r":0,"e":0,"d":0},{"id":1069,"p":4750,"img":"rk/cyawanseiya_1.jpg","c":"chawan","n":"聖夜 抹茶茶碗 瑠璃釉 瑞豊 化粧箱入り","r":0,"e":0,"d":0},{"id":760,"p":361,"img":"rk/unryukaishi2_1.jpg","c":"kaishi","n":"雲竜利休懐紙 １帖×２ 合計６０枚","r":0,"e":0,"d":0},{"id":626,"p":6460,"img":"rk/rikyukaisijyosei5_1.jpg","c":"kaishi","n":"利休懐紙 無地 ５束×１０（合計１５００枚） 日本製","r":0,"e":0,"d":0},{"id":481,"p":260,"img":"20201023_97f4ac.jpg","c":"kaishi","n":"抗菌懐紙 消臭懐紙 ３０枚入り","r":0,"e":0,"d":0},{"id":287,"p":332,"img":"rk/fukuromonokaisi_1.jpg","c":"kaishi","n":"利休袋物懐紙","r":0,"e":0,"d":0}];
+const IMG='https://tokumasu.ocnk.net/data/tokumasu/product/';
+const RK='https://tshop.r10s.jp/auc-tokumasu/cabinet/';
+const SLIDES=[['t/slide-10.jpg','#c-nyumon','茶道入門セット'],['07857431/slide01rank1029.jpg','#c-set','抹茶セット'],['t/slide-02.jpg','#c-set','抹茶セット'],['t/slide-03.jpg','#c-set','抹茶セット'],['t/slide-04.jpg','#p-374','樹脂製茶筅'],['t/slide-05.jpg','#p-510','近藤さんの茶ふるい缶']];
+const BANNERS=[['07857431/8set_bn.jpg','#p-579','衛生的な茶筅がついた宇治抹茶セット'],['t/l2.jpg','#p-374','樹脂製茶筅'],['t/l3.jpg','#p-510','近藤さんの茶ふるい缶'],['t/l4.jpg','#c-fukusa','茶道用ふくさ'],['t/l5.jpg','#c-denki','炭型ヒーター'],['t/l6.jpg','#c-matcha','上林春松本店の抹茶'],['t/l7.jpg','#c-nyumon','茶道入門セット']];
+const OCNK='https://tokumasu.ocnk.net/product/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yen=n=>n.toLocaleString('ja-JP');
+const byId=id=>PRODUCTS.find(p=>p.id===id);
+const catPic=c=>{const a=PRODUCTS.filter(p=>p.c===c);return a.find(p=>p.r||p.e)||a[0]};
+const catName=c=>(CATS.find(x=>x[0]===c)||[])[1]||'';
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('tk_cart_test')||'{}')||{}}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem('tk_cart_test',JSON.stringify(cart))}catch(e){}};
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const ph=p=>`<div class="ph"><img src="${IMG+esc(p.img)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('画像準備中'))"></div>`;
+const card=(p,mark)=>`<a class="card" href="#p-${p.id}">${mark==='rank'&&p.r?`<span class="rank">${p.r}</span>`:''}${mark==='deal'?`<span class="tag">お買い得</span>`:''}${ph(p)}<div class="tx"><div class="nm">${esc(p.n)}</div><div class="price">${yen(p.p)}円 <small>税込</small></div></div></a>`;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+function nav(cur){$('#catnav').innerHTML=`<a href="#home" class="${cur==='home'?'on':''}">トップ</a>`+CATS.map(c=>`<a href="#c-${c[0]}" class="${cur===c[0]?'on':''}">${esc(c[1])}</a>`).join('');$('#cn').textContent=count();$('#side').innerHTML=`<h3>商品カテゴリ</h3><ul>${CATS.map(c=>`<li><a href="#c-${c[0]}" class="${cur===c[0]?'on':''}">${esc(c[1])}</a></li>`).join('')}</ul><h3>ショップ情報</h3><ul><li><a href="#info">お支払い・営業日</a></li><li><a href="https://tokumasu.co.jp/tokumasu_contact.html">お問い合わせ</a></li><li><a href="https://tokumasu.co.jp/">徳増HPへ戻る</a></li></ul><div class="box"><b>年末年始休業</b>12/26（土）〜1/11（月）<br>1/12（火）より通常営業</div>`}
+function cal(y,m){const f=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate();const off=d=>(y===2026&&m===12&&d>=26)||(y===2027&&m===1&&d<=11);let h=`<table><caption>${y}年${m}月</caption><tr>${'日月火水木金土'.split('').map(x=>`<th>${x}</th>`).join('')}</tr><tr>`+'<td></td>'.repeat(f);for(let d=1;d<=n;d++){h+=`<td class="${off(d)?'off':''}">${d}</td>`;if((f+d)%7===0&&d<n)h+='</tr><tr>'}return h+'</tr></table>'}
+function infoBlock(){return `<h2 class="sec mincho" id="info-h">ショップ情報</h2><div class="info"><div><b>お支払い方法</b>クレジットカード（ZEUS・準備中）<br>銀行振込</div><div><b>お客様の評価</b>楽天市場店 4.89（437件）<br><a href="https://www.rakuten.co.jp/auc-tokumasu/" target="_blank" rel="noopener">楽天市場店を見る</a></div><div><b>お問い合わせ</b><a href="https://tokumasu.co.jp/tokumasu_contact.html">お問い合わせフォーム</a></div></div>
+  <h2 class="sec mincho">受注・発送カレンダー</h2><div class="cal">${cal(2026,12)}${cal(2027,1)}</div><p class="legend"><i></i>休業日（受注・発送対応なし）</p>`}
+function recent(){let r=[];try{r=JSON.parse(localStorage.getItem('tk_seen_test')||'[]')}catch(e){}r=r.map(byId).filter(Boolean);return r.length?`<h2 class="sec mincho">最近見た商品</h2><div class="hscroll">${r.map(p=>card(p)).join('')}</div>`:''}
+function home(){
+  const rank=PRODUCTS.filter(p=>p.r).sort((a,b)=>a.r-b.r);
+  const rec=PRODUCTS.filter(p=>p.e).sort((a,b)=>a.e-b.e);
+  const deal=PRODUCTS.filter(p=>p.d).slice(0,8);
+  const fresh=[...PRODUCTS].sort((a,b)=>b.id-a.id).slice(0,8);
+  return `<div class="news"><b>お知らせ</b>　【年末年始休業】12/26（土）〜1/11（月）休業、1/12（火）より通常営業</div>
+  <div class="slider"><div class="slides" id="slides">${SLIDES.map(b=>`<a href="${b[1]}"><img src="${RK+b[0]}" alt="${esc(b[2])}" onerror="this.parentNode.remove()"></a>`).join('')}</div><button class="sl prev" id="slp" aria-label="前のバナー">‹</button><button class="sl next" id="sln" aria-label="次のバナー">›</button></div>
+  <h2 class="sec mincho">注目商品</h2><div class="banners">${BANNERS.map(b=>`<a href="${b[1]}"><img src="${RK+b[0]}" alt="${esc(b[2])}" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('')}</div>
+  <h2 class="sec mincho">おすすめカテゴリー</h2><div class="tiles">${CATS.map(c=>{const f=catPic(c[0]);return `<a class="tile" href="#c-${c[0]}">${f?ph(f):''}<b>${esc(c[1])}</b></a>`}).join('')}</div>
+  <h2 class="sec mincho">ランキング<small>楽天市場店の週間ランキングより</small></h2><div class="grid">${rank.map(p=>card(p,'rank')).join('')}</div>
+  <h2 class="sec mincho">おすすめ商品</h2><div class="grid">${rec.map(p=>card(p)).join('')}</div>
+  <h2 class="sec mincho">目的から選ぶ</h2>
+  <div class="guide"><a href="#c-set"><b class="mincho">自宅で抹茶を楽しみたい</b><span>茶碗・茶筅・抹茶がそろう抹茶セット</span></a><a href="#c-nyumon"><b class="mincho">お稽古をはじめる</b><span>袱紗・扇子・懐紙がそろう入門セット</span></a><a href="#c-kama"><b class="mincho">IHでお湯を沸かしたい</b><span>IH対応の茶釜・置炉</span></a></div>
+  <h2 class="sec mincho">お買い得商品</h2><div class="grid">${deal.map(p=>card(p,'deal')).join('')}</div>
+  <h2 class="sec mincho">新着商品</h2><div class="grid">${fresh.map(p=>card(p)).join('')}</div>
+  ${recent()}${infoBlock()}`;
+}
+let sortKey='rec';
+function list(title,items,crumb){
+  const s=[...items];
+  if(sortKey==='low')s.sort((a,b)=>a.p-b.p);else if(sortKey==='high')s.sort((a,b)=>b.p-a.p);else s.sort((a,b)=>(a.r||99)-(b.r||99)||(a.e||99)-(b.e||99)||b.d-a.d||b.id-a.id);
+  return `<div class="crumb"><a href="#home">トップ</a> ＞ ${esc(crumb)}</div><div class="bar"><h1 class="mincho">${esc(title)} <small style="font-size:14px;color:var(--sub)">${s.length}点</small></h1><label>並び順 <select id="sort"><option value="rec">おすすめ順</option><option value="low">価格の安い順</option><option value="high">価格の高い順</option></select></label></div>${s.length?`<div class="grid">${s.map(p=>card(p,p.r?'rank':'')).join('')}</div>`:`<p class="empty">該当する商品がありません。</p>`}`;
+}
+function detail(p){
+  const rel=PRODUCTS.filter(x=>x.c===p.c&&x.id!==p.id).slice(0,4);
+  return `<div class="crumb"><a href="#home">トップ</a> ＞ <a href="#c-${p.c}">${esc(catName(p.c))}</a></div>
+  <div class="detail"><div>${ph(p)}</div><div><h1>${esc(p.n)}</h1><div class="price">${yen(p.p)}円 <small>税込</small></div>
+  <div class="qty"><label for="qty">数量</label><input id="qty" type="number" min="1" max="99" value="1"></div>
+  <button class="btn" id="add" style="width:100%">カートに入れる</button>
+  <div class="note">テスト版のため、種類の選択（茶碗の柄など）や詳しい説明はまだ入っていません。<br><a href="${OCNK+p.id}" target="_blank" rel="noopener">おちゃのこネット店で詳しく見る</a></div>
+  <ul class="points"><li>商品番号：${p.id}</li><li>カテゴリ：${esc(catName(p.c))}</li><li>お支払い：クレジットカード（準備中）・銀行振込</li></ul></div></div>
+  ${rel.length?`<h2 class="sec mincho">同じカテゴリの商品</h2><div class="grid">${rel.map(x=>card(x)).join('')}</div>`:''}`;
+}
+function cartView(){
+  const ids=Object.keys(cart).map(Number).filter(byId);
+  if(!ids.length)return `<h1 class="mincho">カート</h1><p class="empty">カートに商品が入っていません。</p><p style="text-align:center"><a class="btn" href="#home">お買い物を続ける</a></p>`;
+  const sum=ids.reduce((a,i)=>a+byId(i).p*cart[i],0);
+  return `<h1 class="mincho">カート</h1><ol class="steps"><li class="on">1 カート</li><li>2 お客様情報</li><li>3 お支払い</li><li>4 確認</li></ol>
+  <table class="cart"><tbody>${ids.map(i=>{const p=byId(i);return `<tr><td style="width:88px">${ph(p)}</td><td><a href="#p-${i}">${esc(p.n)}</a><br><span class="price" style="font-size:15px">${yen(p.p)}円</span></td><td style="white-space:nowrap"><input type="number" min="1" max="99" value="${cart[i]}" data-q="${i}" aria-label="数量" style="width:68px"><br><button class="del" data-d="${i}">削除</button></td></tr>`}).join('')}</tbody></table>
+  <div class="total"><span>商品合計（税込・送料別）</span><b>${yen(sum)}円</b></div>
+  <div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap"><a class="btn line" href="#home">お買い物を続ける</a><a class="btn gold" href="#checkout">ご注文手続きへ</a></div>`;
+}
+function checkout(){
+  return `<h1 class="mincho">ご注文手続き</h1><ol class="steps"><li>1 カート</li><li>2 お客様情報</li><li class="on">3 お支払い</li><li>4 確認</li></ol>
+  <div class="note"><b>テスト版のため、ここから先はまだ動きません。</b><br>正式版では、お名前・お届け先の入力のあと、下のお支払い方法を選んで注文を確定できるようになります。</div>
+  <h2 class="sec mincho">お支払い方法（予定）</h2><div class="pay"><div><b>クレジットカード決済</b><small>決済サービス ZEUS（ゼウス）を導入予定・準備中</small></div><div><b>銀行振込</b><small>ご注文後にお振込先をメールでご案内</small></div></div>
+  <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn line" href="#cart">カートに戻る</a><button class="btn" disabled>注文を確定する（準備中）</button></p>`;
+}
+function render(){
+  const h=(location.hash||'#home').slice(1);let cur='',html;
+  if(h==='cart')html=cartView();
+  else if(h==='checkout')html=checkout();
+  else if(h==='search'){const q=$('#q').value.trim();html=list(`「${q}」の検索結果`,q?PRODUCTS.filter(p=>p.n.toLowerCase().includes(q.toLowerCase())):[],'検索結果')}
+  else if(h==='info')html=infoBlock();
+  else if(h.startsWith('p-')&&byId(+h.slice(2))){const id=+h.slice(2);html=detail(byId(id));try{let r=JSON.parse(localStorage.getItem('tk_seen_test')||'[]');r=[id,...r.filter(x=>x!==id)].slice(0,8);localStorage.setItem('tk_seen_test',JSON.stringify(r))}catch(e){}}
+  else if(h.startsWith('c-')&&catName(h.slice(2))){cur=h.slice(2);html=list(catName(cur),PRODUCTS.filter(p=>p.c===cur),catName(cur))}
+  else{cur='home';html=home()}
+  $('#app').innerHTML=html;nav(cur);
+  const sl=document.getElementById('slides');if(sl){const go=d=>{const w=sl.clientWidth,n=sl.children.length;let i=Math.round(sl.scrollLeft/w)+d;if(i>=n)i=0;if(i<0)i=n-1;sl.scrollTo({left:i*w,behavior:'smooth'})};$('#slp').onclick=()=>go(-1);$('#sln').onclick=()=>go(1);clearInterval(window.__sl);window.__sl=setInterval(()=>{if(document.getElementById('slides')===sl)go(1)},5000)}
+  const s=$('#sort');if(s){s.value=sortKey;s.onchange=()=>{sortKey=s.value;render()}}
+  const add=$('#add');if(add)add.onclick=()=>{const id=+h.slice(2);const n=Math.max(1,Math.min(99,parseInt($('#qty').value)||1));cart[id]=Math.min(99,(cart[id]||0)+n);save();nav(cur);toast('カートに入れました')};
+  document.querySelectorAll('[data-q]').forEach(e=>e.onchange=()=>{cart[e.dataset.q]=Math.max(1,Math.min(99,parseInt(e.value)||1));save();render()});
+  document.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>{delete cart[e.dataset.d];save();render()});
+  window.scrollTo(0,0);
+}
+$('#sf').onsubmit=e=>{e.preventDefault();if(location.hash==='#search')render();else location.hash='search'};
+$('#cb').onclick=()=>{location.hash='cart'};
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
