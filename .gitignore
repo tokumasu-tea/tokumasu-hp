@@ -6,3 +6,9 @@
 CLAUDE.md
 AGENTS.local.md
 AGENTS.md.local-backup
+
+# バックアップファイル（個人情報を含むことがあるため公開しない）
+*.backup
+
+# 内部向けの控え（新しく置くファイルは公開しない）
+.internal/
