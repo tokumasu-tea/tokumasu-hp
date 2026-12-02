@@ -38,7 +38,7 @@ HTML側の `<script src="tokumasu_contact.js?v=20260911">` の `?v=` はキャ�
 | ファイル | `Code.gs`（1ファイルのみ） |
 | 現在のバージョン | **バージョン8**（2026-09-11 19:59 JST にデプロイ） |
 
-同じフォルダに `gas_code_backup.gs.txt` として、上記バージョン8時点の `Code.gs` の全文控えを置いてある。
+上記バージョン8時点の `Code.gs` の全文控え（`gas_code_backup.gs.txt`）は、公開リポジトリには置かず、手元のリポジトリ外に保管している（場所はローカル専用の CLAUDE.md に記載。2026-12-02 移動）。
 
 > 補足：このGASプロジェクトには `onFormSubmit(e)` という関数と `authorize_temp()` という関数も残っているが、
 > これらは**現在のお問い合わせフォームとは無関係の古いコード**（Googleフォームのトリガー用と、権限取得用の使い捨て関数）。
@@ -133,7 +133,7 @@ GASのコードを変更したら、**「新しいデプロイ」は絶対に作
 ### デプロイ後に必ずやること
 - 実際に `https://tokumasu.co.jp/tokumasu_contact.html` と `_en.html` の両方から、テストで1件ずつ送信して確認する
   （店舗あて通知・返信下書き・自動返信・添付・重複ガードなど、変更した箇所が期待通り動くこと）
-- GASのコードを変更したら、**このフォルダの `gas_code_backup.gs.txt` も必ず最新の内容に更新する**
+- GASのコードを変更したら、**手元の控え `gas_code_backup.gs.txt`（リポジトリ外）も必ず最新の内容に更新する**。リポジトリには入れない
   （新しいバージョン番号・更新日もこのファイルと `contact_form_gas_guide.md` の両方に反映する）
 
 ### このフォルダが公開されない理由
@@ -153,5 +153,5 @@ GASのコードを変更したら、**「新しいデプロイ」は絶対に作
 | 共通JS | `tokumasu_contact.js` |
 | 共通CSS | `tokumasu_contact.css` |
 | この説明書 | `.internal/contact_form_gas_guide.md` |
-| GASコード控え | `.internal/gas_code_backup.gs.txt` |
+| GASコード控え | リポジトリ外（場所はローカル専用の CLAUDE.md に記載） |
 | GAS本体（編集はここで行う） | Apps Script エディタ（プロジェクト名「徳増HP_お問い合わせ自動化」） |
