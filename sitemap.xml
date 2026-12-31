@@ -523,16 +523,34 @@
 
   <url>
     <loc>https://tokumasu.co.jp/blog/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://tokumasu.co.jp/blog/en/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://tokumasu.co.jp/blog/2027/01/01-hatsugama.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tokumasu.co.jp/blog/2027/01/01-hatsugama.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tokumasu.co.jp/blog/en/2027/01/01-hatsugama.html"/>
+  </url>
+
+  <url>
+    <loc>https://tokumasu.co.jp/blog/en/2027/01/01-hatsugama.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tokumasu.co.jp/blog/2027/01/01-hatsugama.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tokumasu.co.jp/blog/en/2027/01/01-hatsugama.html"/>
   </url>
 
   <url>
